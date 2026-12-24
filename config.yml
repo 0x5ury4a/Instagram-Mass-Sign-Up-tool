@@ -1,0 +1,78 @@
+# InstaSignup V2 configuration.
+# Relative paths resolve against the repository root.
+
+# Instagram session storage used when each created account is validated and
+# saved. One session, metadata file, and device profile per account.
+session_file: session.json
+accounts_dir: sessions
+# Created username:password lines are appended here (mode 0600).
+credentials_file: credentials.txt
+
+# Batch signup (--batch-signup).
+# Creates accounts through Instagram's web sign-up form and saves each one
+# like an imported session. Every account needs its own mailbox alias and its
+# own residential exit: Instagram refuses disposable mail domains and answers
+# datacenter IPs with a blocked form.
+signup_email_domain: "gmail.com"
+# {tag} is a unique per-account token, {domain} is signup_email_domain, and
+# {user} is the local part of the confirming mailbox. Gmail delivers every
+# yourname+tag@gmail.com alias into one inbox, so one Gmail account covers a
+# whole --batch-signup run.
+signup_email_template: "{user}+{tag}@{domain}"
+signup_imap_host: "imap.gmail.com"
+signup_imap_port: 993
+# Set your mailbox address. Never put the IMAP app password in this file:
+# export IG_SIGNUP_IMAP_PASSWORD or use IG_SIGNUP_IMAP_ACCOUNTS (see .env.example).
+signup_imap_user: ""
+signup_imap_folder: INBOX
+# One residential exit per line (scheme://host:port). One fresh exit is used
+# per account; an exit pinned to a saved account is skipped.
+signup_proxy_file: "residential.txt"
+# Run the browser headless. Use --signup-visible to watch every attempt in a run.
+signup_headless: true
+# Seconds to wait for the confirmation email before that account fails
+# (minimum 30, same floor as --signup-timeout).
+signup_code_timeout: 300
+# Jittered pause between accounts. Signup is a stronger automation signal than
+# routine activity, so this is deliberately slow.
+signup_delay: 120
+# Empty means every account gets a person-shaped handle built from a name pair
+# (for example "lucia_medina"), and the display name matches it. Setting a
+# prefix falls back to the numbered "prefix1234" shape, which reads as a farm.
+signup_username_prefix: ""
+
+# Proxy pool settings. Public proxies are volatile; refresh when the list runs
+# out. --refresh-proxies builds the regular pool, --refresh-proxies --residential
+# builds the residential list used by signup.
+use_proxy: true
+allow_direct_fallback: false
+proxy: ""
+request_delay: [1, 3]
+session_proxy_retries: 2
+login_proxy_attempts: 3
+# Optional Instagram Android app profile for session validation. Empty uses
+# instagrapi's default (449.0.0.52.84).
+login_app_version: ""
+# login_version_code: ""            # auto for known versions
+# login_bloks_versioning_id: ""     # optional override
+login_timeout: 60
+# Match the device's reported timezone and country to the exit IP.
+align_device_to_exit: true
+# Skip hosting/datacenter exits during login/session validation.
+proxy_residential_only: true
+# Two-letter country the exit must be in (empty disables the filter).
+login_country: ""
+proxy_test_url: https://i.instagram.com/api/v1/accounts/current_user/?edit=true
+proxy_validation_marker: '"status"'
+proxy_validation_content_type: application/json
+proxy_timeout: 8
+proxy_concurrency: 500
+proxy_validate_retries: 1
+# Extra validation passes over the survivors (higher = better quality, slower)
+proxy_recheck_rounds: 1
+# Limit how many scraped candidates get validated (0 = all)
+proxy_max_candidates: 0
+# Never use these exits, even if the health check passes.
+proxy_exclude: []
+# Optional fixed proxy list as a scrape source.
+# proxy_file: proxies.txt

@@ -1,0 +1,28 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local credentials and sessions
+proxies.txt
+working_proxies.txt
+residential.txt
+.env
+.ig-sessionid
+.ig-sessionid.bak
+.ig-sessionid.lock
+credentials.txt
+credentials.txt.lock
+*.credentials
+ig-credentials.txt
+session.json
+session.json.meta
+*.device.json
+*.session.json
+sessions/
+
+# Local editor / developer files
+.vscode/
+AGENTS.md
+GEMINI.md
+prompt.txt
